@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="fw-bold mb-0">
+      <i class="bi bi-clock-history text-primary me-2"></i>
+      Order History
+    </h4>
+    <small class="text-muted">
+      View all your past purchases and order status
+    </small>
+  </div>
+</div>
+
+<!-- ================= ORDER LIST ================= -->
+{% for order in orders %}
+<div class="card border-0 shadow-sm mb-3 overflow-hidden"
+     style="transition:all .25s ease;">
+
+  <div class="card-body">
+
+    <div class="row align-items-center">
+
+      <!-- ORDER INFO -->
+      <div class="col-md-4">
+        <div class="fw-bold">
+          Order #{{ order.id }}
+        </div>
+        <small class="text-muted">
+          <i class="bi bi-calendar-event me-1"></i>
+          {{ order.created_at|date:"d M Y" }}
+        </small>
+      </div>
+
+      <!-- ITEMS COUNT -->
+      <div class="col-md-3">
+        <small class="text-muted">Items</small>
+        <div class="fw-semibold">
+          <i class="bi bi-box-seam me-1"></i>
+          {{ order.items.count }}
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-md-3">
+        <small class="text-muted">Status</small><br>
+        <span class="badge
+          {% if order.status == 'PLACED' %} bg-primary
+          {% elif order.status == 'DELIVERED' %} bg-success
+          {% elif order.status == 'CANCELLED' %} bg-danger
+          {% elif order.status == 'RETURN_REQUESTED' %} bg-warning text-dark
+          {% elif order.status == 'RETURNED' %} bg-secondary
+          {% else %} bg-dark {% endif %}">
+          <i class="bi bi-truck me-1"></i>
+          {{ order.status }}
+        </span>
+      </div>
+
+      <!-- ACTION -->
+      <div class="col-md-2 text-end">
+        <a href="{% url 'order_detail' order.id %}"
+           class="btn btn-outline-dark btn-sm">
+          <i class="bi bi-eye-fill me-1"></i>
+          View
+        </a>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2 mt-4">
+
+  <a href="{% url 'my_orders' %}#my-orders"
+   class="btn btn-outline-secondary btn-sm">
+  <i class="bi bi-arrow-left-circle-fill me-1"></i>
+  Back to My Orders
+</a>
+
+
+
+  {% if order.status == "PLACED" %}
+  <a href="{% url 'cancel_order' order.id %}"
+     class="btn btn-outline-danger btn-sm">
+    <i class="bi bi-x-circle-fill me-1"></i>
+    Cancel Order
+  </a>
+  {% endif %}
+
+  {% if order.status == "DELIVERED" %}
+  <a href="{% url 'request_return' order.id %}"
+     class="btn btn-outline-warning btn-sm">
+    <i class="bi bi-arrow-repeat me-1"></i>
+    Request Return
+  </a>
+  {% endif %}
+
+</div>
+
+
+    </div>
+
+  </div>
+</div>
+
+{% empty %}
+<div class="alert alert-info text-center shadow-sm">
+  <i class="bi bi-info-circle-fill me-1"></i>
+  You haven’t placed any orders yet.
+</div>
+{% endfor %}
+
+{% endblock %}

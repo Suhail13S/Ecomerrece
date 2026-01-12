@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  /* ===== Premium Profile Styles ===== */
+  .profile-card {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,.12);
+    transition: all .35s ease;
+  }
+
+  .profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 35px 90px rgba(0,0,0,.18);
+  }
+
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    transition: .35s;
+  }
+
+  .profile-avatar:hover {
+    transform: scale(1.08);
+  }
+
+  .avatar-fallback {
+    font-size: 6rem;
+    color: #9ca3af;
+  }
+
+  .stat-box {
+    border-radius: 16px;
+    background: #f9fafb;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    transition: .3s;
+  }
+
+  .stat-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.15);
+  }
+
+  .stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+
+  .btn-premium {
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    transition: .3s;
+  }
+
+  .btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  }
+</style>
+
+<div class="row g-4 justify-content-center">
+
+  <!-- ================= PROFILE SUMMARY ================= -->
+  <div class="col-lg-4 col-md-6">
+
+    <div class="card border-0 profile-card text-center h-100">
+      <div class="card-body p-4">
+
+        <!-- PROFILE IMAGE -->
+        <div class="mb-3 position-relative d-inline-block">
+          {% if profile.photo %}
+            <img src="{{ profile.photo.url }}"
+                 class="profile-avatar">
+          {% else %}
+            <i class="bi bi-person-circle avatar-fallback"></i>
+          {% endif %}
+        </div>
+
+        <!-- USER NAME -->
+        <h5 class="fw-bold mb-1">
+          <i class="bi bi-person-fill me-1 text-primary"></i>
+          {{ request.user.username }}
+        </h5>
+
+        <small class="text-muted">
+          <i class="bi bi-calendar-check me-1"></i>
+          Member since {{ request.user.date_joined|date:"Y" }}
+        </small>
+
+        <!-- STATS -->
+        <div class="row mt-4 g-3">
+
+          <div class="col">
+            <div class="stat-box p-3">
+              <div class="stat-icon text-primary">
+                <i class="bi bi-chat-left-text-fill"></i>
+              </div>
+              <h6 class="fw-bold mb-0">
+                {{ review_count }}
+              </h6>
+              <small class="text-muted">Reviews</small>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="stat-box p-3">
+              <div class="stat-icon text-success">
+                <i class="bi bi-bag-check-fill"></i>
+              </div>
+              <h6 class="fw-bold mb-0">
+                {{ order_count }}
+              </h6>
+              <small class="text-muted">Orders</small>
+            </div>
+          </div>
+
+        </div>
+
+        <hr class="my-4">
+
+        <!-- ACTION BUTTONS -->
+        <div class="d-grid gap-2">
+
+          <a href="{% url 'edit_profile' %}"
+             class="btn btn-outline-primary btn-sm btn-premium">
+            <i class="bi bi-pencil-square me-2"></i>
+            Edit Profile
+          </a>
+
+          <a href="{% url 'change_username' %}"
+             class="btn btn-outline-secondary btn-sm btn-premium">
+            <i class="bi bi-person-lines-fill me-2"></i>
+            Change Username
+          </a>
+
+          <a href="{% url 'change_password' %}"
+             class="btn btn-outline-danger btn-sm btn-premium">
+            <i class="bi bi-shield-lock-fill me-2"></i>
+            Change Password
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

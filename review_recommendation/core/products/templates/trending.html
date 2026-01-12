@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="mb-4">
+  <h4 class="fw-bold mb-0">
+    <i class="bi bi-fire text-danger me-2"></i>
+    Trending Right Now
+  </h4>
+  <small class="text-muted">
+    Top products across all categories based on reviews & ratings
+  </small>
+</div>
+
+<!-- ================= TRENDING GRID ================= -->
+<div class="row g-4">
+
+  {% for p in trending %}
+  <div class="col-xl-3 col-lg-4 col-md-6">
+
+    <!-- CARD -->
+    <div class="card border-0 shadow-sm h-100 overflow-hidden"
+         style="transition:all .25s ease;"
+         onmouseover="this.classList.add('shadow-lg'); this.style.transform='translateY(-6px)'"
+         onmouseout="this.classList.remove('shadow-lg'); this.style.transform='translateY(0)'">
+
+      <!-- IMAGE -->
+      <div style="height:220px;">
+        {% if p.image %}
+        <img src="{{ p.image.url }}"
+             class="w-100 h-100"
+             style="object-fit:cover;">
+        {% else %}
+        <div class="d-flex align-items-center justify-content-center bg-light h-100 text-muted">
+          <i class="bi bi-image fs-1"></i>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- BODY -->
+      <div class="card-body d-flex flex-column">
+
+        <!-- NAME -->
+        <h6 class="fw-bold mb-1 text-truncate">
+          {{ p.name }}
+        </h6>
+
+        <!-- CATEGORY BADGE -->
+        <span class="badge bg-primary bg-opacity-10 text-primary mb-2 align-self-start">
+          <i class="bi bi-tag-fill me-1"></i>
+          {{ p.category.name }}
+        </span>
+
+        <!-- STATS -->
+        <div class="d-flex gap-2 mb-2">
+          {% if p.avg_rating %}
+          <span class="badge bg-warning text-dark">
+            <i class="bi bi-star-fill"></i>
+            {{ p.avg_rating|floatformat:1 }}
+          </span>
+          {% endif %}
+
+          <span class="badge bg-secondary">
+            <i class="bi bi-chat-left-text-fill me-1"></i>
+            {{ p.review_count }}
+          </span>
+        </div>
+
+        <!-- PRICE -->
+        <p class="fw-semibold mt-auto mb-2">
+          <i class="bi bi-currency-rupee"></i>{{ p.price }}
+        </p>
+
+        <!-- ACTION -->
+        <a href="{% url 'product_detail' p.id %}"
+           class="btn btn-dark btn-sm w-100">
+          <i class="bi bi-eye-fill me-1"></i>
+          View Product
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="alert alert-info text-center shadow-sm">
+      <i class="bi bi-info-circle-fill me-1"></i>
+      No trending products yet. Add reviews to see trends.
+    </div>
+  </div>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

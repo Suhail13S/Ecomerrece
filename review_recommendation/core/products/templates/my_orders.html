@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+  <h4 class="fw-bold mb-0">
+    <i class="bi bi-bag-check-fill me-2 text-primary"></i>
+    My Orders
+  </h4>
+
+  <!-- ORDER HISTORY BUTTON -->
+  <a href="{% url 'order_history' %}"
+   class="btn btn-outline-primary btn-sm"
+   style="transition:all .25s ease;"
+   onmouseover="this.classList.add('shadow')"
+   onmouseout="this.classList.remove('shadow')">
+  <i class="bi bi-clock-history me-1"></i>
+  Order History
+</a>
+
+
+</div>
+
+<!-- ANCHOR -->
+<div id="order-history"></div>
+
+<!-- ================= ORDERS LOOP ================= -->
+{% for order in orders %}
+
+<!-- CANCEL MODAL -->
+<div class="modal fade" id="cancelOrderModal{{ order.id }}" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h6 class="modal-title text-danger">
+          <i class="bi bi-exclamation-octagon-fill me-1"></i>
+          Cancel Order
+        </h6>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        Are you sure you want to cancel this order?
+        <br>
+        <small class="text-muted">This action cannot be undone.</small>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+          No
+        </button>
+        <a href="{% url 'cancel_order' order.id %}"
+           class="btn btn-danger btn-sm">
+          Yes, Cancel
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= ORDER CARD ================= -->
+<div class="card border-0 shadow-sm mb-4"
+     style="transition:all .25s ease;"
+     onmouseover="this.classList.add('shadow-lg')"
+     onmouseout="this.classList.remove('shadow-lg')">
+
+  <div class="card-body">
+
+    <!-- META -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <small class="text-muted">
+        <i class="bi bi-calendar-event me-1"></i>
+        {{ order.created_at|date:"d M Y" }}
+      </small>
+
+      <span class="badge
+        {% if order.status == 'PLACED' %} bg-primary
+        {% elif order.status == 'DELIVERED' %} bg-success
+        {% elif order.status == 'CANCELLED' %} bg-danger
+        {% elif order.status == 'RETURNED' %} bg-secondary
+        {% else %} bg-warning text-dark {% endif %}">
+        {{ order.status }}
+      </span>
+    </div>
+
+    <!-- ITEMS -->
+    {% for item in order.items.all %}
+    <div class="d-flex align-items-center gap-3 mb-2">
+
+      {% if item.product.image %}
+      <img src="{{ item.product.image.url }}"
+           width="60" height="60"
+           class="rounded"
+           style="object-fit:cover; transition:transform .2s;"
+           onmouseover="this.style.transform='scale(1.05)'"
+           onmouseout="this.style.transform='scale(1)'">
+      {% endif %}
+
+      <div class="flex-grow-1">
+        <div class="fw-semibold">{{ item.product.name }}</div>
+        <small class="text-muted">
+          Qty: {{ item.quantity }}
+        </small>
+      </div>
+
+      <div class="fw-semibold">
+        ₹ {{ item.price }}
+      </div>
+
+    </div>
+    {% endfor %}
+
+    <hr>
+
+    <!-- TOTAL + ACTIONS -->
+    <div class="d-flex justify-content-between align-items-center">
+
+      <strong class="fs-6">
+        Total: ₹ {{ order.total_amount }}
+      </strong>
+
+      <div class="d-flex gap-2">
+
+        <!-- VIEW -->
+        <a href="{% url 'order_detail' order.id %}"
+           class="btn btn-outline-dark btn-sm"
+           style="transition:all .2s;"
+           onmouseover="this.classList.add('shadow-sm')"
+           onmouseout="this.classList.remove('shadow-sm')">
+          <i class="bi bi-eye-fill me-1"></i>
+          View
+        </a>
+
+        <!-- CANCEL -->
+        {% if order.status == "PLACED" %}
+        <button class="btn btn-outline-danger btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#cancelOrderModal{{ order.id }}"
+                style="transition:all .2s;"
+                onmouseover="this.classList.add('shadow-sm')"
+                onmouseout="this.classList.remove('shadow-sm')">
+          <i class="bi bi-x-circle-fill me-1"></i>
+          Cancel
+        </button>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% empty %}
+<div class="alert alert-info text-center shadow-sm">
+  <i class="bi bi-info-circle-fill me-1"></i>
+  You have not placed any orders yet.
+</div>
+{% endfor %}
+
+{% endblock %}

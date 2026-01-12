@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-5">
+
+    <div class="card border-0 shadow-lg rounded-4">
+      <div class="card-body p-4">
+
+        <div class="text-center mb-4">
+          <i class="bi bi-person-lines-fill display-6 text-primary"></i>
+          <h5 class="fw-bold mt-2">Change Username</h5>
+        </div>
+
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} text-center">
+          {{ message }}
+        </div>
+        {% endfor %}
+
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              New Username
+            </label>
+            <input type="text"
+                   name="username"
+                   class="form-control"
+                   required>
+          </div>
+
+          <button class="btn btn-dark w-100">
+            <i class="bi bi-save-fill me-1"></i>
+            Update Username
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

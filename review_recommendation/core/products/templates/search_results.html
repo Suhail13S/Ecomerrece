@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h4 class="fw-bold mb-3">
+  <i class="bi bi-search"></i> Search Results
+</h4>
+
+{% if products %}
+<div class="row">
+  {% for p in products %}
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h6 class="fw-bold">{{ p.name }}</h6>
+        <small class="text-muted">{{ p.category.name }}</small>
+        <a href="{% url 'product_detail' p.id %}"
+           class="btn btn-outline-dark btn-sm mt-2 w-100">
+          View
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No products found for your search.</p>
+{% endif %}
+
+{% endblock %}

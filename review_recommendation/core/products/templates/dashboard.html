@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* ================= GLOBAL ================= */
+body{
+  background:#f5f6f8;
+  overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+.hero-wrapper{
+  position:relative;
+  height:520px;
+  overflow:hidden;
+  background:#000;
+}
+.hero-track{
+  display:flex;
+  height:100%;
+  width:300%;
+  animation:heroMove 45s linear infinite;
+}
+.hero-img{
+  flex:0 0 10%;
+  background-size:cover;
+  background-position:center;
+}
+@keyframes heroMove{
+  from{transform:translateX(0)}
+  to{transform:translateX(-66.666%)}
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:2;
+}
+.hero-content{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+}
+
+/* ================= CARDS ================= */
+.card-hover{
+  transition:.3s;
+}
+.card-hover:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+.card-img-top{
+  height:200px;
+  object-fit:cover;
+}
+.recommended-header{
+  width:fit-content;
+  padding:14px 28px;
+  border-radius:14px;
+  background:#a16207;
+  color:#ecfdf5;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  transition:all .35s ease;
+}
+
+/* ===== ICON CIRCLE ===== */
+.recommended-header .icon-wrap{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  transition:all .35s ease;
+}
+
+/* ===== HOVER EFFECT ===== */
+.recommended-header:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+/* ICON ANIMATION */
+.recommended-header:hover .icon-wrap{
+  transform:rotate(-10deg) scale(1.15);
+  background:#facc15; /* gold */
+  color:#1f2933;
+}
+.trending-header{
+  width:fit-content;
+  padding:14px 28px;
+  border-radius:14px;
+  background:#7f1d1d; /* premium dark red */
+  color:#fee2e2;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  transition:all .35s ease;
+}
+
+/* ICON */
+.icon-wrap-trending{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  transition:all .35s ease;
+}
+
+/* HOVER */
+.trending-header:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+}
+
+/* ICON ANIMATION */
+.trending-header:hover .icon-wrap-trending{
+  transform:rotate(10deg) scale(1.15);
+  background:#facc15; /* gold accent */
+  color:#1f2933;
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<div class="hero-wrapper mb-5">
+
+  <div class="hero-track">
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1520975916090-3105956dac38')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d')"></div>
+
+    <!-- duplicate -->
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1520975916090-3105956dac38')"></div>
+    <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d')"></div>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div>
+      <h1 class="fw-bold display-5 mb-3">
+        GET START <br> YOUR FAVORITE SHOPPING
+      </h1>
+      <p class="mb-4">Premium • Trendy • Verified Products</p>
+      <button type="button"
+        class="btn btn-dark px-5 py-2 rounded-pill shadow"
+        onclick="goToProducts()">
+  Explore Products
+</button>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= TRENDING ================= -->
+<div class="container-fluid px-4 mb-5">
+
+  <div class="trending-header mx-auto mb-4 text-center" id="trending">
+
+  <h4 class="fw-bold mb-0 d-flex align-items-center justify-content-center gap-2">
+    <span class="icon-wrap-trending">
+      <i class="bi bi-graph-up-arrow"></i>
+    </span>
+    Trending Products
+  </h4>
+
+</div>
+
+
+  <div class="row g-4">
+    {% for t in trending %}
+    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+      <div class="card border-0 shadow-sm h-100 card-hover">
+        {% if t.image %}
+        <img src="{{ t.image.url }}" class="card-img-top">
+        {% endif %}
+        <div class="card-body">
+          <h6 class="fw-bold mb-1">{{ t.name }}</h6>
+          <small class="text-muted d-block mb-2">
+            <i class="bi bi-tag"></i> {{ t.category.name }}
+          </small>
+          <div class="d-flex gap-2 mb-2">
+            <span class="badge bg-warning text-dark">
+              <i class="bi bi-star-fill"></i> {{ t.avg_rating }}
+            </span>
+            <span class="badge bg-secondary">
+              {{ t.review_count }} Reviews
+            </span>
+          </div>
+          <div class="fw-bold mb-3">₹ {{ t.price }}</div>
+          <a href="{% url 'product_detail' t.id %}"
+             class="btn btn-outline-dark btn-sm w-100">
+            View Product
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- ================= RECOMMENDED ================= -->
+<div class="container-fluid px-4 mb-5">
+
+  <div class="recommended-header mx-auto mb-4 text-center">
+
+  <h4 class="fw-bold mb-0 d-flex align-items-center justify-content-center gap-2">
+    <span class="icon-wrap">
+      <i class="bi bi-stars"></i>
+    </span>
+    Recommended For You
+  </h4>
+
+</div>
+
+
+  <div class="row g-4">
+    {% for r in recommended %}
+    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+      <div class="card border-0 shadow-sm h-100 card-hover">
+        {% if r.image %}
+        <img src="{{ r.image.url }}" class="card-img-top">
+        {% endif %}
+        <div class="card-body">
+          <h6 class="fw-bold mb-1">{{ r.name }}</h6>
+          <small class="text-muted d-block mb-2">
+            <i class="bi bi-tag"></i> {{ r.category.name }}
+          </small>
+          <div class="fw-bold mb-3">₹ {{ r.price }}</div>
+          <a href="{% url 'product_detail' r.id %}"
+             class="btn btn-outline-dark btn-sm w-100">
+            View Product
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<script>
+  function goToProducts() {
+    window.location.href = "{% url 'product_list' %}";
+  }
+</script>
+
+{% endblock %}
